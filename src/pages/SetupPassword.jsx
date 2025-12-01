@@ -136,9 +136,9 @@ export default function SetupPassword() {
 
   if (verifying) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-gray-50 to-gray-100">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
           <p className="text-gray-600">Verifying setup link...</p>
         </div>
       </div>
@@ -147,7 +147,7 @@ export default function SetupPassword() {
 
   if (error && !userInfo) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-gray-50 to-gray-100">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -161,7 +161,7 @@ export default function SetupPassword() {
             <p className="text-gray-600 mb-6">{error}</p>
             <button
               onClick={() => navigate("/auth/login")}
-              className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+              className="w-full bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors"
             >
               Go to Login
             </button>
@@ -207,7 +207,7 @@ export default function SetupPassword() {
               id="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition"
               placeholder="Enter your password"
               required
               minLength={6}
@@ -229,7 +229,7 @@ export default function SetupPassword() {
               id="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition"
               placeholder="Confirm your password"
               required
               minLength={6}
@@ -244,7 +244,7 @@ export default function SetupPassword() {
             className={`w-full py-3 rounded-lg font-semibold text-white transition-all ${
               loading
                 ? "bg-gray-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700"
+                : "bg-gradient-to-r from-black to-gray-800 hover:from-gray-800 hover:to-gray-900"
             }`}
             whileHover={!loading ? { scale: 1.02 } : {}}
             whileTap={!loading ? { scale: 0.98 } : {}}
@@ -258,7 +258,7 @@ export default function SetupPassword() {
             Already have an account?{" "}
             <button
               onClick={() => navigate("/auth/login")}
-              className="text-indigo-600 hover:text-indigo-700 font-semibold"
+              className="text-black hover:text-gray-800 font-semibold"
             >
               Login
             </button>

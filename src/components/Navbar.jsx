@@ -141,7 +141,7 @@ function Navbar() {
       <div className="navbar-container">
         <Link to={defaultRoute} className="navbar-brand">
           <motion.span whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            Complaint Management
+            Flat Management
           </motion.span>
         </Link>
         <div className="navbar-menu">

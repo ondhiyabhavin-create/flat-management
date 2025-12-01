@@ -11,7 +11,7 @@ const STATUS_LABELS = {
   FLAT: {
     heading: "Flat Owner Dashboard",
     subheading: "Monitor complaints raised in your flats",
-    complaintRoute: "/owner/flat-complaints",
+    complaintRoute: "/owner/flat-dashboard/complaints",
   },
   PG: {
     heading: "PG Owner Dashboard",

@@ -200,21 +200,19 @@ function Documents() {
                 <div className="mt-6 flex gap-3">
                   <Button
                     fullWidth
-                    variant={doc.available ? "secondary" : "secondary"}
-                    disabled={!doc.available}
+                    variant="secondary"
                     loading={downloading === doc.type}
                     onClick={() => handleView(doc.type)}
                   >
-                    {doc.available ? "View PDF" : "Not Available"}
+                    View PDF
                   </Button>
                   <Button
                     fullWidth
-                    variant={doc.available ? "primary" : "secondary"}
-                    disabled={!doc.available}
+                    variant="primary"
                     loading={downloading === doc.type}
                     onClick={() => handleDownload(doc.type)}
                   >
-                    {doc.available ? "Download" : "Not Available"}
+                    Download
                   </Button>
                 </div>
               </Card>
@@ -265,21 +263,19 @@ function Documents() {
               <div className="mt-6 flex gap-3">
                 <Button
                   fullWidth
-                  variant={doc.available ? "secondary" : "secondary"}
-                  disabled={!doc.available}
+                  variant="secondary"
                   loading={downloading === doc.type}
                   onClick={() => handleView(doc.type)}
                 >
-                  {doc.available ? "View PDF" : "Not Available"}
+                  View PDF
                 </Button>
                 <Button
                   fullWidth
-                  variant={doc.available ? "primary" : "secondary"}
-                  disabled={!doc.available}
+                  variant="primary"
                   loading={downloading === doc.type}
                   onClick={() => handleDownload(doc.type)}
                 >
-                  {doc.available ? "Download" : "Not Available"}
+                  Download
                 </Button>
               </div>
             </Card>

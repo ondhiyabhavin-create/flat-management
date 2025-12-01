@@ -1,11 +1,11 @@
 /* Modern Theme System - CSS Variables */
 :root {
-  /* Colors - Modern Black/White with Accent */
-  --color-primary: #6366f1;
-  --color-primary-dark: #4f46e5;
-  --color-primary-light: #818cf8;
-  --color-secondary: #8b5cf6;
-  --color-accent: #ec4899;
+  /* Colors - Black/White Theme */
+  --color-primary: #000000;
+  --color-primary-dark: #1a1a1a;
+  --color-primary-light: #333333;
+  --color-secondary: #000000;
+  --color-accent: #000000;
   
   /* Neutral Colors */
   --color-bg-primary: #ffffff;

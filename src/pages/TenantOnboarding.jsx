@@ -389,9 +389,9 @@ export default function TenantOnboarding() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-gray-50 to-gray-100">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
           <p className="text-gray-600">Loading onboarding data...</p>
         </div>
       </div>
@@ -407,9 +407,9 @@ export default function TenantOnboarding() {
           className="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full text-center"
         >
           <div className="mb-6">
-            <div className="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <svg
-                className="w-10 h-10 text-indigo-600"
+                className="w-10 h-10 text-black"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -461,7 +461,7 @@ export default function TenantOnboarding() {
           <div className="space-y-3">
             <button
               onClick={() => navigate("/dashboard")}
-              className="w-full px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+              className="w-full px-6 py-3 bg-black text-white rounded-lg font-semibold hover:bg-gray-800 transition-colors"
             >
               Go to Dashboard
             </button>
@@ -489,7 +489,7 @@ export default function TenantOnboarding() {
                   <div
                     className={`w-12 h-12 rounded-full flex items-center justify-center font-semibold ${
                       currentStep >= step
-                        ? "bg-indigo-600 text-white"
+                        ? "bg-black text-white"
                         : "bg-gray-200 text-gray-500"
                     }`}
                   >
@@ -504,7 +504,7 @@ export default function TenantOnboarding() {
                 {step < 3 && (
                   <div
                     className={`h-1 flex-1 mx-2 ${
-                      currentStep > step ? "bg-indigo-600" : "bg-gray-200"
+                      currentStep > step ? "bg-black" : "bg-gray-200"
                     }`}
                   />
                 )}
@@ -647,7 +647,7 @@ export default function TenantOnboarding() {
                       onChange={(e) =>
                         setKycForm({ ...kycForm, fullName: e.target.value })
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black"
                     />
                   </div>
                   <div>
@@ -661,7 +661,7 @@ export default function TenantOnboarding() {
                       onChange={(e) =>
                         setKycForm({ ...kycForm, dateOfBirth: e.target.value })
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black"
                     />
                   </div>
                   <div>
@@ -674,7 +674,7 @@ export default function TenantOnboarding() {
                       onChange={(e) =>
                         setKycForm({ ...kycForm, gender: e.target.value })
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black"
                     >
                       <option value="">Select</option>
                       <option value="MALE">Male</option>
@@ -695,7 +695,7 @@ export default function TenantOnboarding() {
                           fatherMotherName: e.target.value,
                         })
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black"
                     />
                   </div>
                   <div>
@@ -801,7 +801,7 @@ export default function TenantOnboarding() {
                       onChange={(e) =>
                         setKycForm({ ...kycForm, occupation: e.target.value })
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black"
                     >
                       <option value="">Select</option>
                       <option value="STUDENT">Student</option>
@@ -822,7 +822,7 @@ export default function TenantOnboarding() {
                           companyCollegeName: e.target.value,
                         })
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black"
                     />
                   </div>
                 </div>
@@ -850,7 +850,7 @@ export default function TenantOnboarding() {
                         });
                         setOtpSent(false); // Reset OTP sent status
                       }}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black"
                     >
                       <option value="AADHAAR">Aadhaar</option>
                       <option value="PAN">PAN</option>
@@ -950,7 +950,7 @@ export default function TenantOnboarding() {
                           !kycForm.idNumber ||
                           validationErrors.idNumber
                         }
-                        className="px-6 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+                        className="px-6 py-2 bg-black text-white rounded-lg font-semibold hover:bg-gray-800 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
                       >
                         {sendingOtp
                           ? "Sending..."
@@ -1033,7 +1033,7 @@ export default function TenantOnboarding() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors disabled:bg-gray-400"
+                  className="flex-1 py-3 bg-black text-white rounded-lg font-semibold hover:bg-gray-800 transition-colors disabled:bg-gray-400"
                 >
                   {submitting ? "Verifying..." : "Verify My Identity (eKYC)"}
                 </button>
@@ -1056,7 +1056,7 @@ export default function TenantOnboarding() {
                 <button
                   type="button"
                   onClick={handleAgreementPreview}
-                  className="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+                  className="px-6 py-3 bg-black text-white rounded-lg font-semibold hover:bg-gray-800 transition-colors"
                 >
                   Preview Agreement
                 </button>
@@ -1152,7 +1152,7 @@ export default function TenantOnboarding() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors disabled:bg-gray-400"
+                  className="flex-1 py-3 bg-black text-white rounded-lg font-semibold hover:bg-gray-800 transition-colors disabled:bg-gray-400"
                 >
                   {submitting
                     ? "Processing..."
@@ -1184,7 +1184,7 @@ export default function TenantOnboarding() {
             <div className="sticky bottom-0 bg-white border-t p-4">
               <button
                 onClick={() => setShowAgreementModal(false)}
-                className="w-full py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700"
+                className="w-full py-2 bg-black text-white rounded-lg font-semibold hover:bg-gray-800"
               >
                 Close
               </button>

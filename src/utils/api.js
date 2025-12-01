@@ -362,7 +362,32 @@ export const api = {
       `/documents/tenant-documents${tenantId ? `?tenantId=${tenantId}` : ""}`
     );
     await delay();
-    return staticData.getMyDocuments();
+    // Return static tenant list and documents
+    const documents = await staticData.getMyDocuments();
+    return {
+      tenants: [
+        {
+          id: "1",
+          name: "John Doe",
+          email: "john@example.com",
+          hasDocuments: true,
+        },
+        {
+          id: "2",
+          name: "Jane Smith",
+          email: "jane@example.com",
+          hasDocuments: true,
+        },
+      ],
+      documents: documents.documents || [],
+      tenant: tenantId
+        ? {
+            id: tenantId,
+            name: "John Doe",
+            email: "john@example.com",
+          }
+        : null,
+    };
   },
 
   async downloadTenantDocument(tenantId, type) {
@@ -527,7 +552,7 @@ export const api = {
   async getAdminBillingInvoices(params = {}) {
     logStatic("GET", `/admin/billing/invoices${buildQuery(params)}`);
     await delay();
-    return staticData.getMyBillingInvoices();
+    return staticData.getMyBillingInvoices(params);
   },
 
   async getAdminBillingInvoice(id) {
@@ -539,7 +564,7 @@ export const api = {
   async getMyBillingInvoices(params = {}) {
     logStatic("GET", `/billing/my-invoices${buildQuery(params)}`);
     await delay();
-    return staticData.getMyBillingInvoices();
+    return staticData.getMyBillingInvoices(params);
   },
 
   async getMyBillingInvoice(id) {
@@ -552,13 +577,23 @@ export const api = {
   async createInvoicePaymentOrder(id, payload = {}) {
     logStatic("POST", `/billing/my-invoices/${id}/create-order`, payload);
     await delay(1000); // Simulate payment processing
-    return staticData.createInvoicePaymentOrder(id, payload);
+    const order = await staticData.createInvoicePaymentOrder(id, payload);
+    // Add invoiceId to order for payment verification
+    return {
+      ...order,
+      invoiceId: id,
+    };
   },
 
   async verifyInvoicePayment(payload) {
     logStatic("POST", "/billing/verify-payment", payload);
     await delay(1500); // Simulate payment verification
-    const result = await staticData.verifyInvoicePayment(payload);
+    // Extract invoiceId from notes if available
+    const invoiceId = payload.invoiceId || payload.notes?.invoiceId;
+    const result = await staticData.verifyInvoicePayment({
+      ...payload,
+      invoiceId,
+    });
     // Return static success message
     return {
       success: true,
@@ -571,17 +606,15 @@ export const api = {
   async getTenantUsers() {
     logStatic("GET", "/tenants/users");
     await delay();
-    return { users: [], total: 0 };
+    const result = await staticData.getTenantUsers();
+    // Return users array for component compatibility
+    return Array.isArray(result) ? result : result.users || [];
   },
 
   async createTenantUser(payload) {
     logStatic("POST", "/tenants/users", payload);
     await delay();
-    return {
-      id: "new-tenant-user",
-      ...payload,
-      createdAt: new Date().toISOString(),
-    };
+    return staticData.createTenantUser(payload);
   },
 
   async getMyOwnedFlats() {
@@ -593,35 +626,33 @@ export const api = {
   async getTenantForFlat(flatId, filters = {}) {
     logStatic("GET", `/tenants/flat/${flatId}${buildQuery(filters)}`);
     await delay();
-    return { tenants: [], total: 0 };
+    const result = await staticData.getTenantForFlat(flatId, filters);
+    // Return array if it's an array, otherwise return tenants property
+    return Array.isArray(result) ? result : result.tenants || [];
   },
 
   async createTenant(payload) {
     logStatic("POST", "/tenants", payload);
     await delay();
-    return {
-      id: "new-tenant",
-      ...payload,
-      createdAt: new Date().toISOString(),
-    };
+    return staticData.createTenant(payload);
   },
 
   async updateTenant(tenantId, payload) {
     logStatic("PATCH", `/tenants/${tenantId}`, payload);
     await delay();
-    return { id: tenantId, ...payload, updatedAt: new Date().toISOString() };
+    return staticData.updateTenant(tenantId, payload);
   },
 
   async removeTenant(tenantId) {
     logStatic("DELETE", `/tenants/${tenantId}`);
     await delay();
-    return { success: true, message: "Tenant removed" };
+    return staticData.removeTenant(tenantId);
   },
 
   async sendRentReminder(tenantId) {
     logStatic("POST", `/tenants/${tenantId}/send-reminder`);
     await delay();
-    return { success: true, message: "Reminder sent" };
+    return staticData.sendRentReminder(tenantId);
   },
 
   // Owner dashboards & complaints
@@ -634,13 +665,23 @@ export const api = {
   async getOwnerProperties() {
     logStatic("GET", "/owner/properties");
     await delay();
-    return [];
+    // Return flats as properties for flat owners
+    const flats = await staticData.getMyFlats();
+    return flats.map((flat) => ({
+      id: flat.id || flat._id,
+      propertyId: flat.id || flat._id,
+      buildingName: `Building ${flat.building || "A"}`,
+      flatNumber: flat.number || flat.flatNumber || "",
+      type: flat.type || "",
+      status: flat.status || "OCCUPIED",
+      floor: flat.floor || 1,
+    }));
   },
 
   async getOwnerComplaints(params = {}) {
     logStatic("GET", `/owner/complaints${buildQuery(params)}`);
     await delay();
-    return staticData.getOwnerComplaints();
+    return staticData.getOwnerComplaints(params);
   },
 
   async getOwnerComplaint(id) {
@@ -658,11 +699,7 @@ export const api = {
   async addOwnerComplaintComment(id, message) {
     logStatic("POST", `/owner/complaints/${id}/comments`, { message });
     await delay();
-    return {
-      id: "new-comment",
-      message,
-      createdAt: new Date().toISOString(),
-    };
+    return staticData.addOwnerComplaintComment(id, message);
   },
 
   // Admin role access

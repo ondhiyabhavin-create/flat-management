@@ -71,12 +71,13 @@ function TenantManagement() {
       setLoading(true);
       const [flatsData, usersData] = await Promise.all([
         api.getMyOwnedFlats().catch(() => []),
-        api.getTenantUsers().catch(() => []),
+        api.getTenantUsers().catch(() => ({ users: [] })),
       ]);
       setOwnedFlats(flatsData);
-      setUsers(usersData);
+      setUsers(Array.isArray(usersData) ? usersData : usersData?.users || []);
       if (flatsData.length > 0 && !selectedFlatId) {
-        setSelectedFlatId(flatsData[0].id);
+        const firstFlat = flatsData[0];
+        setSelectedFlatId(firstFlat.id || firstFlat._id || firstFlat);
       }
     } catch (err) {
       showToast.error("Failed to load data");
@@ -158,7 +159,8 @@ function TenantManagement() {
 
   const handleEdit = (tenant) => {
     setFormData({
-      tenantUserId: tenant.tenant.id,
+      tenantUserId:
+        tenant.tenantUser?.id || tenant.tenant?.id || tenant.tenantUserId,
       rentAmount: tenant.rentAmount.toString(),
       rentDueDate: tenant.rentDueDate.toString(),
       leaseStartDate: tenant.leaseStartDate
@@ -277,10 +279,15 @@ function TenantManagement() {
       }
 
       const response = await api.createTenantUser(payload);
-      const createdUser = response.user;
+      const createdUser = response.user || response;
+      if (!createdUser || !createdUser.name) {
+        throw new Error("Failed to create tenant user: Invalid response");
+      }
       setUsers((prev) =>
         [...prev, createdUser].sort((a, b) =>
-          a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+          (a?.name || "").localeCompare(b?.name || "", undefined, {
+            sensitivity: "base",
+          })
         )
       );
       setFormData((prev) => ({
@@ -337,7 +344,9 @@ function TenantManagement() {
     }
   };
 
-  const selectedFlat = ownedFlats.find((f) => f.id === selectedFlatId);
+  const selectedFlat = ownedFlats.find(
+    (f) => f.id === selectedFlatId || f._id === selectedFlatId
+  );
 
   if (loading) {
     return (
@@ -399,19 +408,33 @@ function TenantManagement() {
           <div className="space-y-2">
             {ownedFlats.map((flat) => (
               <button
-                key={flat.id}
-                onClick={() => setSelectedFlatId(flat.id)}
+                key={flat.id || flat._id}
+                onClick={() => setSelectedFlatId(flat.id || flat._id)}
                 className={`w-full text-left px-4 py-3 rounded-lg border transition-colors ${
-                  selectedFlatId === flat.id
-                    ? "border-[var(--color-primary)] bg-[var(--color-primary-light)]"
+                  selectedFlatId === (flat.id || flat._id)
+                    ? "border-[var(--color-primary)] bg-[var(--color-primary-light)] text-white"
                     : "border-[var(--color-border)] hover:bg-[var(--color-bg-secondary)]"
                 }`}
               >
-                <p className="font-semibold text-[var(--color-text-primary)]">
-                  {flat.buildingName} · {flat.flatNumber}
+                <p
+                  className={`font-semibold ${
+                    selectedFlatId === (flat.id || flat._id)
+                      ? "text-white"
+                      : "text-[var(--color-text-primary)]"
+                  }`}
+                >
+                  {flat.buildingName || flat.building || "Building"} ·{" "}
+                  {flat.flatNumber || flat.number || "Flat"}
                 </p>
-                <p className="text-sm text-[var(--color-text-secondary)]">
-                  Block {flat.block || "—"} · Floor {flat.floor ?? "—"}
+                <p
+                  className={`text-sm ${
+                    selectedFlatId === (flat.id || flat._id)
+                      ? "text-gray-200"
+                      : "text-[var(--color-text-secondary)]"
+                  }`}
+                >
+                  Block {flat.block || flat.building || "—"} · Floor{" "}
+                  {flat.floor ?? "—"} · {flat.type || ""}
                 </p>
               </button>
             ))}
@@ -513,13 +536,15 @@ function TenantManagement() {
                             })
                           }
                           required={!editingTenantId}
-                          disabled={!!editingTenantId}
                           className="w-full px-4 py-2 border border-[var(--color-border)] rounded-lg bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] disabled:opacity-50"
                         >
                           <option value="">Select tenant user</option>
                           {users.map((u) => (
-                            <option key={u.id} value={u.id}>
-                              {u.name} ({u.email})
+                            <option
+                              key={u?.id || u?._id}
+                              value={u?.id || u?._id}
+                            >
+                              {u?.name || "Unknown"} ({u?.email || "No email"})
                             </option>
                           ))}
                         </select>
@@ -929,7 +954,9 @@ function TenantManagement() {
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-3">
                             <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">
-                              {tenant.tenant.name}
+                              {tenant.tenantUser?.name ||
+                                tenant.tenant?.name ||
+                                "Unknown Tenant"}
                             </h3>
                             <span
                               className={`px-2 py-1 rounded-full text-xs font-semibold ${
@@ -946,7 +973,7 @@ function TenantManagement() {
                               </span>
                             )}
                             {tenant.roomNumber && (
-                              <span className="px-2 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300">
+                              <span className="px-2 py-1 rounded-full text-xs font-semibold bg-gray-100 text-black dark:bg-gray-800 dark:text-gray-300">
                                 {tenant.roomNumber}
                               </span>
                             )}
@@ -960,7 +987,10 @@ function TenantManagement() {
                                 Email
                               </p>
                               <p className="font-medium text-[var(--color-text-primary)]">
-                                {tenant.tenant.email}
+                                {tenant.tenantUser?.email ||
+                                  tenant.tenant?.email ||
+                                  tenant.contactEmail ||
+                                  "Not provided"}
                               </p>
                             </div>
                             <div>
@@ -969,7 +999,8 @@ function TenantManagement() {
                               </p>
                               <p className="font-medium text-[var(--color-text-primary)]">
                                 {tenant.contactPhone ||
-                                  tenant.tenant.phone ||
+                                  tenant.tenantUser?.phone ||
+                                  tenant.tenant?.phone ||
                                   "Not provided"}
                               </p>
                             </div>
@@ -978,7 +1009,7 @@ function TenantManagement() {
                                 Rent Amount
                               </p>
                               <p className="font-medium text-[var(--color-text-primary)] text-lg">
-                                ₹{tenant.rentAmount.toLocaleString()}
+                                ₹{(tenant.rentAmount || 0).toLocaleString()}
                               </p>
                             </div>
                             <div>

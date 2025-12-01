@@ -205,7 +205,7 @@ export default function Login() {
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6 }}
-        className="hidden lg:flex lg:w-1/2 h-full bg-gradient-to-br from-indigo-600 via-indigo-500 to-purple-500 flex-col justify-center items-center p-12 text-white relative overflow-hidden"
+        className="hidden lg:flex lg:w-1/2 h-full bg-gradient-to-br from-black via-gray-800 to-gray-900 flex-col justify-center items-center p-12 text-white relative overflow-hidden"
       >
         {/* Animated Background Elements */}
         <motion.div
@@ -406,7 +406,7 @@ export default function Login() {
                 disabled={loading}
                 autoComplete="email"
                 placeholder="name@email.com"
-                className="w-full px-5 py-3.5 rounded-2xl border-2 border-gray-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-gray-900 placeholder:text-gray-400 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-5 py-3.5 rounded-2xl border-2 border-gray-300 bg-white focus:ring-2 focus:ring-black focus:border-transparent text-gray-900 placeholder:text-gray-400 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               />
             </motion.div>
 
@@ -438,7 +438,7 @@ export default function Login() {
                 disabled={loading}
                 autoComplete="current-password"
                 placeholder="Enter your password"
-                className="w-full px-5 py-3.5 rounded-2xl border-2 border-gray-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-gray-900 placeholder:text-gray-400 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-5 py-3.5 rounded-2xl border-2 border-gray-300 bg-white focus:ring-2 focus:ring-black focus:border-transparent text-gray-900 placeholder:text-gray-400 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               />
             </motion.div>
 
@@ -456,7 +456,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 px-6 bg-[var(--color-primary)] text-white font-semibold rounded-2xl hover:bg-[var(--color-primary-dark)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl relative overflow-hidden"
+                className="w-full py-4 px-6 bg-black text-white font-semibold rounded-2xl hover:bg-gray-800 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl relative overflow-hidden"
               >
                 {loading ? "Signing in..." : "Sign In"}
                 {hoveredButton === "signin" && !loading && (

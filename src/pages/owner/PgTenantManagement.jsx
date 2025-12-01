@@ -453,9 +453,9 @@ export default function PgTenantManagement() {
               className="p-6 border-2 border-[var(--color-border)] rounded-lg hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-light)]/10 transition-all text-left"
             >
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
                   <svg
-                    className="w-6 h-6 text-indigo-600"
+                    className="w-6 h-6 text-black"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

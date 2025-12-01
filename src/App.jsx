@@ -38,6 +38,7 @@ import FlatOwnerComplaintDetail from "./pages/owner/FlatOwnerComplaintDetail";
 import PgOwnerComplaintDetail from "./pages/owner/PgOwnerComplaintDetail";
 import PgTenantManagement from "./pages/owner/PgTenantManagement";
 import PgProperties from "./pages/owner/PgProperties";
+import FlatDashboard from "./pages/flat-dashboard/FlatDashboard";
 import PgOwnerPayments from "./pages/owner/PgOwnerPayments";
 import PgTenantPayments from "./pages/PgTenantPayments";
 import TenantOnboarding from "./pages/TenantOnboarding";
@@ -173,6 +174,9 @@ function App() {
   const { loading } = useAuth();
   const location = useLocation();
   const isAuthRoute = location.pathname.startsWith("/auth");
+  const isDashboardRoute =
+    location.pathname.startsWith("/flat-dashboard") ||
+    location.pathname.startsWith("/owner/flat-dashboard");
 
   if (loading) {
     return (
@@ -184,8 +188,12 @@ function App() {
 
   return (
     <div className="app">
-      {!isAuthRoute && <Navbar />}
-      <main className={`main-content ${isAuthRoute ? "auth-content" : ""}`}>
+      {!isAuthRoute && !isDashboardRoute && <Navbar />}
+      <main
+        className={`main-content ${isAuthRoute ? "auth-content" : ""} ${
+          isDashboardRoute ? "dashboard-full-width" : ""
+        }`}
+      >
         <Routes>
           <Route
             path="/auth/login"
@@ -239,7 +247,15 @@ function App() {
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <Dashboard />
+                <Navigate to="/flat-dashboard" replace />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/flat-dashboard/*"
+            element={
+              <ProtectedRoute>
+                <FlatDashboard />
               </ProtectedRoute>
             }
           />
@@ -284,7 +300,7 @@ function App() {
             }
           />
           <Route
-            path="/owner/flat-dashboard"
+            path="/owner/flat-dashboard/*"
             element={
               <RoleRoute roles={["FLAT_OWNER"]}>
                 <FlatOwnerDashboard />

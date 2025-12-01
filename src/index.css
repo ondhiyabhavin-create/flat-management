@@ -157,10 +157,15 @@ body {
 /* Main Content */
 .main-content {
   flex: 1;
-  max-width: 1400px;
   width: 100%;
-  margin: 0 auto;
   padding: var(--spacing-xl);
+}
+
+/* Full width for dashboard routes */
+.main-content.dashboard-full-width {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
 }
 .auth-content {
   max-width: 100%;
@@ -301,6 +306,10 @@ body {
 
   .main-content {
     padding: var(--spacing-md);
+  }
+  
+  .main-content.dashboard-full-width {
+    padding: 0;
   }
 }
 
